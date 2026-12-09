@@ -1,7 +1,8 @@
 import { act, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { __resetElapsedTimerRegistryForTests, useElapsedSeconds, useMeasuredDuration } from './activity-timer'
+import { __resetElapsedTimerRegistryForTests, formatElapsed, useElapsedSeconds, useMeasuredDuration } from './activity-timer'
+import { ActivityTimerText } from './activity-timer-text'
 
 function Probe({ active, since, timerKey }: { active: boolean; since?: number; timerKey?: string }) {
   const elapsed = useElapsedSeconds(active, timerKey, since)
@@ -184,5 +185,52 @@ describe('useMeasuredDuration', () => {
     probe.rerender(<DurationProbe active={false} timerKey="reasoning:background" />)
 
     expect(screen.getByTestId('measured').textContent).toBe('5')
+  })
+})
+
+describe('formatElapsed', () => {
+  const HOUR = 3600
+
+  // A reading is `Ns`, `M:SS` or `H:MM:SS`. Whatever the length of the turn, no reading may be read as a
+  // longer or shorter time than it is: the minutes and seconds fields stop at 59, and a leading minutes
+  // field that reaches 60 is an hour that was not named (`88:33` read as 88 hours).
+  it('never writes minutes or seconds past 59, whatever the length of the turn', () => {
+    for (let seconds = 0; seconds <= 40 * HOUR; seconds += 7) {
+      const fields = formatElapsed(seconds).replace(/s$/, '').split(':').map(Number)
+      const trailing = fields.slice(1)
+
+      expect(Math.max(...trailing, 0), `${seconds}s -> ${formatElapsed(seconds)}`).toBeLessThanOrEqual(59)
+
+      if (fields.length === 2) {
+        expect(fields[0], `${seconds}s -> ${formatElapsed(seconds)}`).toBeLessThanOrEqual(59)
+      }
+    }
+  })
+
+  it('names the hours from the first hour on, and only then', () => {
+    expect(formatElapsed(HOUR - 1).split(':')).toHaveLength(2)
+    expect(formatElapsed(HOUR).split(':')).toHaveLength(3)
+    expect(formatElapsed(59)).toBe('59s')
+    expect(formatElapsed(60).split(':')).toHaveLength(2)
+  })
+
+  it('reads back as the time it measured', () => {
+    const read = (text: string) =>
+      text
+        .replace(/s$/, '')
+        .split(':')
+        .map(Number)
+        .reduce((total, field) => total * 60 + field, 0)
+
+    for (let seconds = 0; seconds <= 40 * HOUR; seconds += 13) {
+      expect(read(formatElapsed(seconds)), `${seconds}s`).toBe(seconds)
+    }
+  })
+
+  it('shows an 88 minute turn as hours, minutes and seconds in the live timer', () => {
+    const { container } = render(<ActivityTimerText seconds={88 * 60 + 33} />)
+
+    // The timer draws one cell per character, so read the element's text, not a text node.
+    expect(container.querySelector('[data-slot="activity-timer"]')?.textContent).toBe('1:28:33')
   })
 })

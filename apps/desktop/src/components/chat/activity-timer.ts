@@ -33,7 +33,12 @@ export function formatElapsed(seconds: number): string {
     return `${seconds}s`
   }
 
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+  const hours = Math.floor(seconds / 3600)
+  const minutes = Math.floor((seconds % 3600) / 60)
+  const rest = String(seconds % 60).padStart(2, '0')
+
+  // From an hour on the hours lead: 88 minutes is `1:28:33`, since `88:33` reads as 88 hours.
+  return hours > 0 ? `${hours}:${String(minutes).padStart(2, '0')}:${rest}` : `${minutes}:${rest}`
 }
 
 /**
