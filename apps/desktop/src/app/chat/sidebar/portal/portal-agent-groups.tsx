@@ -78,13 +78,13 @@ import { type AgentChatCount, agentChatCount } from './agent-chat-cap'
 import type { NewAgentOffer } from './new-agent-offers'
 import { PortalAgentContextMenu, PortalAgentMenu } from './portal-agent-menu'
 import { AgentScreenRow } from './portal-agent-screen'
+import { PortalAgentSectionHeader } from './portal-agent-section-header'
 import { formatCollapsedRollupSpoken, PortalCollapsedRollup } from './portal-collapsed-rollup'
 import { PortalDisclosure } from './portal-disclosure'
 import { resetPortalSidebarFilters } from './portal-filter-menu'
 import { PortalHiddenAgents } from './portal-hidden-agents'
 import { useCollapsedLiveSummary } from './portal-live-mark'
 import { useRevealWhenSelected } from './portal-reveal'
-import { PortalSectionHeader } from './portal-section-header'
 import { useAgentOutline, useCaretFlip } from './portal-sidebar-motion'
 
 interface PortalAgentGroupsProps {
@@ -748,6 +748,8 @@ export function PortalAgentGroups(props: PortalAgentGroupsProps) {
       return group.map(agent => renderCard(agent, machineKey, group, machineKey, deviceOpen))
     }
 
+    const sectionIds = blocks.flatMap(block => (block.id ? [block.id] : []))
+
     return blocks.map(block => {
       const id = JSON.stringify(['section', connectionId, block.id])
       const open = Boolean(query) || (props.expanded[id] ?? true)
@@ -760,11 +762,13 @@ export function PortalAgentGroups(props: PortalAgentGroupsProps) {
           key={block.key}
           role="group"
         >
-          <PortalSectionHeader
+          <PortalAgentSectionHeader
             count={block.rows.length}
+            id={block.id}
             label={block.name || b.sections.unassigned}
             onToggle={query ? undefined : () => props.onToggle(id, open)}
             open={open}
+            siblingIds={sectionIds}
           />
           {open &&
             block.rows.map(agent =>

@@ -1,9 +1,12 @@
-import type { ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 
 import { RowButton } from '@/components/ui/row-button'
 import { ChevronDown } from '@/lib/icons'
+import { cn } from '@/lib/utils'
 
-interface PortalSectionHeaderProps {
+/** The row's own DOM props pass through to its root, so a menu trigger (`asChild`) can sit on the header itself:
+ *  the stylesheet and the disclosure motion find it as a direct child of its section. */
+interface PortalSectionHeaderProps extends Omit<ComponentProps<'div'>, 'children' | 'onToggle'> {
   label: string
   /** Present only for collapsible sections; the header then becomes the disclosure button. */
   open?: boolean
@@ -15,7 +18,15 @@ interface PortalSectionHeaderProps {
 
 /** A section's caption (label 16292:15524): the label on the row inset with the disclosure chevron
  *  right after it, then at the end an optional count badge and a trailing action. */
-export function PortalSectionHeader({ label, open, onToggle, count, action }: PortalSectionHeaderProps) {
+export function PortalSectionHeader({
+  action,
+  className,
+  count,
+  label,
+  onToggle,
+  open,
+  ...rest
+}: PortalSectionHeaderProps) {
   const trailing = (
     <>
       {onToggle && <ChevronDown aria-hidden className="portal-section-chevron" />}
@@ -28,7 +39,7 @@ export function PortalSectionHeader({ label, open, onToggle, count, action }: Po
   )
 
   return (
-    <div className="portal-section-header" data-slot="sidebar-section-label">
+    <div {...rest} className={cn('portal-section-header', className)} data-slot="sidebar-section-label">
       {onToggle ? (
         <RowButton aria-expanded={open} className="portal-section-title" onClick={onToggle}>
           <span className="portal-section-label">{label}</span>

@@ -1,3 +1,4 @@
+import { host } from '@hermes/plugin-sdk'
 import type * as PluginSdk from '@hermes/plugin-sdk'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { useState } from 'react'
@@ -1292,4 +1293,107 @@ it('HADESK-439: gives distinct React keys to sibling rows sharing a targetProfil
   } finally {
     errorSpy.mockRestore()
   }
+})
+
+describe('Bot Mode section actions in the redesigned Agents list', () => {
+  const filed = (connectionId: string, profile: string, sectionId: string) => ({
+    [`${connectionId}::${profile}`]: { sectionId }
+  })
+
+  /** The section headings of a machine, top to bottom. */
+  const headings = () =>
+    [...window.document.querySelectorAll<HTMLElement>('.portal-agent-section')].map(section =>
+      section.getAttribute('aria-label')
+    )
+
+  const names = () => $botSections.get().map(section => section.name)
+
+  const openMenu = (name: string) =>
+    fireEvent.pointerDown(screen.getByRole('button', { name: `${name} section options` }), {
+      button: 0,
+      ctrlKey: false
+    })
+
+  beforeEach(() => {
+    $botSections.set([
+      { id: 'a', name: 'Alpha' },
+      { id: 'b', name: 'Beta' },
+      { id: 'c', name: 'Gamma' }
+    ])
+    // Studio files agents into Alpha and Gamma only: Beta is a section this machine does not show.
+    $botMeta.set({ ...filed('studio', 'one', 'a'), ...filed('studio', 'three', 'c') })
+    mount([agent('studio', 'default', 'Studio'), agent('studio', 'one', 'Studio'), agent('studio', 'three', 'Studio')])
+  })
+
+  afterEach(() => {
+    $botSections.set([])
+    $botMeta.set({})
+    $lastRoster.set([])
+  })
+
+  it('puts the section menu on each named section, and none on Unassigned', () => {
+    expect(screen.getAllByRole('button', { name: /section options$/ }).map(button => button.getAttribute('aria-label'))).toEqual([
+      'Alpha section options',
+      'Gamma section options'
+    ])
+  })
+
+  it('renames a section from its menu, and the list shows the new name', async () => {
+    openMenu('Alpha')
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Rename…' }))
+    fireEvent.change(await screen.findByRole('textbox', { name: 'Section name' }), { target: { value: 'Omega' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+
+    await waitFor(() => expect(names()).toEqual(['Omega', 'Beta', 'Gamma']))
+    expect(headings().slice(0, 2)).toEqual(['Omega', 'Gamma'])
+  })
+
+  it('deletes a section without asking, and the toast’s Undo puts it back in its place', async () => {
+    const notify = vi.spyOn(host, 'notify').mockImplementation(() => '')
+
+    openMenu('Gamma')
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Delete' }))
+
+    expect(names()).toEqual(['Alpha', 'Beta'])
+    expect(headings()).not.toContain('Gamma')
+    expect(notify).toHaveBeenCalledWith(expect.objectContaining({ action: expect.objectContaining({ label: 'Undo' }) }))
+
+    notify.mock.calls[0]![0].action!.onClick()
+
+    expect(names()).toEqual(['Alpha', 'Beta', 'Gamma'])
+  })
+
+  it('moves a section past the ones this machine does not show, so the list always changes', async () => {
+    openMenu('Alpha')
+    // Alpha is the first one shown: nothing above it to step over.
+    expect((await screen.findByRole('menuitem', { name: 'Move up' })).hasAttribute('data-disabled')).toBe(true)
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Move down' }))
+
+    // One step in the stored list would only swap Alpha with Beta, which this machine does not show.
+    await waitFor(() => expect(headings().slice(0, 2)).toEqual(['Gamma', 'Alpha']))
+    expect(names()).toEqual(['Beta', 'Gamma', 'Alpha'])
+
+    openMenu('Alpha')
+    expect((await screen.findByRole('menuitem', { name: 'Move down' })).hasAttribute('data-disabled')).toBe(true)
+  })
+
+  // The sidebar's stylesheet pads a section's caption, and its disclosure motion finds it, by the selector
+  // `.portal-agent-section > .portal-section-header`: a wrapper between the two would lose both.
+  it('keeps every section caption a direct child of its section, where the stylesheet and the motion look', () => {
+    const sections = [...window.document.querySelectorAll('.portal-agent-section')]
+
+    expect(sections).toHaveLength(3)
+
+    for (const section of sections) {
+      expect(section.querySelector(':scope > .portal-section-header'), section.getAttribute('aria-label') ?? '').toBeTruthy()
+    }
+  })
+
+  it('opens the same menu on right-click', async () => {
+    fireEvent.contextMenu(window.document.querySelector('[data-section-id="a"]')!)
+
+    expect(await screen.findByRole('menuitem', { name: 'Rename…' })).toBeTruthy()
+    expect(screen.getByRole('menuitem', { name: 'Move down' })).toBeTruthy()
+    expect(screen.getByRole('menuitem', { name: 'Delete' })).toBeTruthy()
+  })
 })
