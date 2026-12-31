@@ -1,0 +1,24 @@
+image: localhost/p175697-plain:M
+revision: f14083810cbfb516c2a5783c00c34e3d23e19384
+waiting for the gateway (1 to 2 minutes)
+load: 9 sessions, one job each, 2000 MB in total, and one session with small commands
+  [  7.3 s] job 6 (150 MB): REPLY LOST, RemoteDisconnected
+  [  7.3 s] job 1 (200 MB): REPLY LOST, RemoteDisconnected
+  [  7.3 s] job 3 (300 MB): REPLY LOST, RemoteDisconnected
+  [  7.3 s] job 4 (200 MB): REPLY LOST, RemoteDisconnected
+  [  7.3 s] job 7 (300 MB): REPLY LOST, RemoteDisconnected
+  [  7.3 s] job 0 (150 MB): REPLY LOST, RemoteDisconnected
+  [  7.3 s] job 5 (250 MB): REPLY LOST, RemoteDisconnected
+  [  7.3 s] job 8 (200 MB): REPLY LOST, RemoteDisconnected
+  [  7.3 s] job 2 (250 MB): REPLY LOST, RemoteDisconnected
+  [  7.3 s] the gateway process is gone
+
+=== RESULT: localhost/p175697-plain:M ===
+systemd in image:    no (/run/systemd/system is absent)
+gateway:             DIED 7.3 s after the load start
+replies lost:        9 of 9
+replies received:    0 with a finished job, 0 with a killed job
+small commands:      2 of 2 completed, slowest 0.4 s
+OOM kills:           1
+longest /health gap: 11.0 s
+oom_score_adj:       gateway 200, command without load 200, 9 load jobs [200, 200, 200, 200, 200, 200, 200, 200, 200]

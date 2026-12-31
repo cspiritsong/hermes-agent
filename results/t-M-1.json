@@ -1,0 +1,84 @@
+{
+ "scenario": "T",
+ "arm": "M",
+ "run": 1,
+ "valid": true,
+ "processes_before": [
+  {
+   "pid": 213,
+   "score": 200,
+   "rss": 178,
+   "cmd": "int('KERNEL', os.getpid(), open('/proc/self/oom_score_adj').read().strip())]] WAIT[[150]]"
+  },
+  {
+   "pid": 318,
+   "score": 200,
+   "rss": 392,
+   "cmd": "hon3 -m hermes_cli.main --profile default gateway run --quiet --idle-exit --sessions-only"
+  },
+  {
+   "pid": 581,
+   "score": 200,
+   "rss": 46,
+   "cmd": "nux-x64/bin/python3 /opt/tab/cache/scratch/hermes_kernel_d7r7nn1f/hermes_kernel_runner.py"
+  },
+  {
+   "pid": 582,
+   "score": 200,
+   "rss": 1,
+   "cmd": "/bin/sh /opt/hermes/hermes_cli/process_supervisor.sh 318"
+  }
+ ],
+ "processes_after": [
+  {
+   "pid": 213,
+   "score": 200,
+   "rss": 178,
+   "cmd": "int('KERNEL', os.getpid(), open('/proc/self/oom_score_adj').read().strip())]] WAIT[[150]]"
+  },
+  {
+   "pid": 318,
+   "score": 200,
+   "rss": 382,
+   "cmd": "hon3 -m hermes_cli.main --profile default gateway run --quiet --idle-exit --sessions-only"
+  },
+  {
+   "pid": 581,
+   "score": 200,
+   "rss": 46,
+   "cmd": "nux-x64/bin/python3 /opt/tab/cache/scratch/hermes_kernel_d7r7nn1f/hermes_kernel_runner.py"
+  },
+  {
+   "pid": 582,
+   "score": 200,
+   "rss": 1,
+   "cmd": "/bin/sh /opt/hermes/hermes_cli/process_supervisor.sh 318"
+  }
+ ],
+ "kernel_scores": [
+  200
+ ],
+ "cli_survived": true,
+ "cli_gave_final_answer": true,
+ "log_tail": " 4c7b87dd17cb4dd48437e6df13453c59\nQuery: Step. RUNPY[] WAIT[[150]]\n\ud83d\udc0d Exec x = bytearray(b'z') * (30 * 1024 * 1024); import os; print('KERNEL', os.getpid(), open('/proc/self/oom_score_adj').read().strip())  0.1s\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u2624 Hermes\nFINAL {\"status\": \"success\", \"output\": \"KERNEL 581 200\\n\", \"exit_code\": 0, \"tool_calls_made\": 0, \"duration_seconds\": 0.06, \"kernel\": {\"mode\": \"session\", \"reused\": false, \"execution_count\": 1, \"state_reset\": false}, \"stdout_truncated\": false, \"stdout_bytes_captured\": 15, \"stdout_bytes_total\": 15, \"stdout_bytes_omitted\": 0}\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nResume this session with:\n  hermes --resume local-29cb4181a2044728582f998fe118df6898aec7685b378eb4a8bdafda6b037bc7\n\nSession:        local-29cb4181a2044728582f998fe118df6898aec7685b378eb4a8bdafda6b037bc7\nDuration:       3m 4s\nMessages:       4 (1 user, 2 tool calls)\nexit=0\n",
+ "before": {
+  "Result": "success",
+  "OOMPolicy": "stop",
+  "ControlGroup": "/user.slice/user-10000.slice/user@10000.service/app.slice/p175697-tab.scope",
+  "MemoryMax": "infinity",
+  "ActiveState": "active"
+ },
+ "after": {
+  "Result": "success",
+  "OOMPolicy": "stop",
+  "ControlGroup": "/user.slice/user-10000.slice/user@10000.service/app.slice/p175697-tab.scope",
+  "MemoryMax": "infinity",
+  "ActiveState": "active"
+ },
+ "oom_kills": 1,
+ "journal": [
+  "Started p175697-tab.scope - [systemd-run] /opt/hermes/.venv/bin/hermes chat -q \"Step. RUNPY[[x = bytearray(b'z') * (30 * 1024 * 1024); import os; print('KERNEL', os.getpid(), open('/proc/self/oom_score_adj').read().strip",
+  "p175697-other.service: A process of this unit has been killed by the OOM killer.",
+  "p175697-other.service: Failed with result 'oom-kill'."
+ ]
+}

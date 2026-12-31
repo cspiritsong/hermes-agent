@@ -1,0 +1,79 @@
+{
+ "scenario": "K2",
+ "arm": "O",
+ "run": 3,
+ "valid": true,
+ "qos": "burstable",
+ "node_used_mb_before": 1098,
+ "other_mb": 5196,
+ "other_log": "other program: oom_score_adj=200 megabytes=5196 parts=2",
+ "node_events": {
+  "low": "0",
+  "high": "0",
+  "max": "565931",
+  "oom": "12",
+  "oom_kill": "522",
+  "oom_group_kill": "27",
+  "sock_throttled": "2195"
+ },
+ "first_reply": "FINAL {\"status\": \"success\", \"output\": \"KERNEL 369 1000\\n\", \"exit_code\": 0, \"tool_calls_made\": 0, \"duration_seconds\": 0.06, \"kernel\": {\"mode\": \"session\", \"reused",
+ "facts": [
+  "oom_group=1",
+  "max=2147483648",
+  "systemd=no",
+  "proc score=992 rss=398 i.main import main; sys.exit(main()) gateway run --replace ",
+  "proc score=992 rss=1 rc.init top /opt/hermes/docker/main-wrapper.sh gateway run ",
+  "proc score=1000 rss=46 che/scratch/hermes_kernel_c7ohlfd0/hermes_kernel_runner.py ",
+  "proc score=1000 rss=46 che/scratch/hermes_kernel_tokvcmra/hermes_kernel_runner.py ",
+  "proc score=1000 rss=46 che/scratch/hermes_kernel_42ef3iw1/hermes_kernel_runner.py ",
+  "proc score=1000 rss=46 che/scratch/hermes_kernel_bikhig0z/hermes_kernel_runner.py ",
+  "proc score=992 rss=1 1024)}' $p/status) $(echo \"$c\" | tail -c 60)\";; esac; done "
+ ],
+ "before": {
+  "restarts": 0,
+  "last": {},
+  "state": {
+   "running": {
+    "startedAt": "2026-12-31T13:12:33Z"
+   }
+  },
+  "qos": "Burstable"
+ },
+ "after": {
+  "restarts": 1,
+  "last": {
+   "terminated": {
+    "containerID": "containerd://af35d2a10dc56519595764aa83750a0b7dde71890be606e8a1e0479d878d519c",
+    "exitCode": 137,
+    "finishedAt": "2026-12-31T13:13:47Z",
+    "reason": "OOMKilled",
+    "startedAt": "2026-12-31T13:12:33Z"
+   }
+  },
+  "state": {
+   "running": {
+    "startedAt": "2026-12-31T13:13:49Z"
+   }
+  },
+  "qos": "Burstable"
+ },
+ "oom_kills": 23,
+ "container_restarted": true,
+ "last_state": {
+  "terminated": {
+   "containerID": "containerd://af35d2a10dc56519595764aa83750a0b7dde71890be606e8a1e0479d878d519c",
+   "exitCode": 137,
+   "finishedAt": "2026-12-31T13:13:47Z",
+   "reason": "OOMKilled",
+   "startedAt": "2026-12-31T13:12:33Z"
+  }
+ },
+ "other_phase": "Running",
+ "other_state": [
+  {
+   "running": {
+    "startedAt": "2026-12-31T13:13:12Z"
+   }
+  }
+ ]
+}

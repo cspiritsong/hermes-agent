@@ -1,0 +1,15 @@
+{
+ "scenario": "H",
+ "arm": "M",
+ "run": 1,
+ "valid": true,
+ "cell_replies": 4,
+ "kernel_scores": [
+  200
+ ],
+ "container_survived": true,
+ "gateway_survived": true,
+ "kernels_lost": 0,
+ "oom_kills": 1,
+ "answers_after": true
+}

@@ -1,0 +1,45 @@
+{
+ "scenario": "K3",
+ "arm": "N",
+ "run": 2,
+ "valid": true,
+ "command_without_load": "FINAL {\"output\": \"1000\", \"exit_code\": 0, \"error\": null}",
+ "facts": [
+  "oom_group=0",
+  "max=2147483648",
+  "systemd=no",
+  "proc score=200 rss=400 i.main import main; sys.exit(main()) gateway run --replace ",
+  "proc score=200 rss=1 rc.init top /opt/hermes/docker/main-wrapper.sh gateway run ",
+  "proc score=200 rss=1 1024)}' $p/status) $(echo \"$c\" | tail -c 60)\";; esac; done "
+ ],
+ "before": {
+  "restarts": 0,
+  "last": {},
+  "state": {
+   "running": {
+    "startedAt": "2026-12-31T14:29:35Z"
+   }
+  },
+  "qos": "Guaranteed"
+ },
+ "after": {
+  "restarts": 0,
+  "last": {},
+  "state": {
+   "running": {
+    "startedAt": "2026-12-31T14:29:35Z"
+   }
+  },
+  "qos": "Guaranteed"
+ },
+ "load": {
+  "replies": 9,
+  "finished": 7,
+  "killed": 2,
+  "lost_sample": ""
+ },
+ "oom_kills": 2,
+ "container_restarted": false,
+ "last_state": {},
+ "answers_after": true
+}

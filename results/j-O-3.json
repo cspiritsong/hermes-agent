@@ -1,0 +1,32 @@
+{
+ "scenario": "J",
+ "arm": "O",
+ "run": 3,
+ "valid": true,
+ "reply_ok": true,
+ "reply": "FINAL {\"status\": \"error\", \"output\": \"\", \"exit_code\": -1, \"tool_calls_made\": 0, \"duration_seconds\": 0.67, \"kernel\": {\"mode\": \"session\", \"reused\": false, \"execution_count\": 1, \"state_reset\": false}, \"st",
+ "gateway_survived": false,
+ "before": {
+  "MainPID": "60",
+  "Result": "success",
+  "NRestarts": "0",
+  "OOMPolicy": "stop",
+  "ControlGroup": "/system.slice/hermes-gateway-b7dd404e.service",
+  "MemoryMax": "943718400",
+  "ActiveState": "active"
+ },
+ "after": {
+  "MainPID": "317",
+  "Result": "success",
+  "NRestarts": "1",
+  "OOMPolicy": "stop",
+  "ControlGroup": "/system.slice/hermes-gateway-b7dd404e.service",
+  "MemoryMax": "943718400",
+  "ActiveState": "active"
+ },
+ "oom_kills": 1,
+ "journal": [
+  "hermes-gateway-b7dd404e.service: A process of this unit has been killed by the OOM killer.",
+  "hermes-gateway-b7dd404e.service: Failed with result 'oom-kill'."
+ ]
+}

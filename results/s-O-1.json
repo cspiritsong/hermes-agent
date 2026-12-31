@@ -1,0 +1,87 @@
+{
+ "scenario": "S",
+ "arm": "O",
+ "run": 1,
+ "valid": true,
+ "cell_replies": 4,
+ "first_reply": "FINAL {\"status\": \"success\", \"output\": \"KERNEL 248 1000\\n\", \"exit_code\": 0, \"tool_calls_made\": 0, \"duration_seconds\": 0.47, \"kernel\": {\"mode\": \"session\", \"reused",
+ "processes_before": [
+  {
+   "pid": 60,
+   "score": 200,
+   "rss": 440,
+   "cmd": "rgv[0] = re.sub(r'(-script\\.pyw|\\.exe)?$', '', sys.argv[0])"
+  },
+  {
+   "pid": 248,
+   "score": 1000,
+   "rss": 46,
+   "cmd": "ux-x64/bin/python3 /opt/data/cache/scratch/hermes_kernel_ijsmu6qs/hermes_kernel_runner.py"
+  },
+  {
+   "pid": 249,
+   "score": 200,
+   "rss": 1,
+   "cmd": "/bin/sh /opt/hermes/hermes_cli/process_supervisor.sh 60"
+  },
+  {
+   "pid": 270,
+   "score": 1000,
+   "rss": 46,
+   "cmd": "ux-x64/bin/python3 /opt/data/cache/scratch/hermes_kernel_kc_6ik8v/hermes_kernel_runner.py"
+  },
+  {
+   "pid": 306,
+   "score": 1000,
+   "rss": 46,
+   "cmd": "ux-x64/bin/python3 /opt/data/cache/scratch/hermes_kernel_616ak07a/hermes_kernel_runner.py"
+  },
+  {
+   "pid": 338,
+   "score": 1000,
+   "rss": 46,
+   "cmd": "ux-x64/bin/python3 /opt/data/cache/scratch/hermes_kernel_osoyuubo/hermes_kernel_runner.py"
+  }
+ ],
+ "kernel_scores": [
+  1000,
+  1000,
+  1000,
+  1000
+ ],
+ "gateway_survived": false,
+ "before": {
+  "MainPID": "60",
+  "Result": "success",
+  "NRestarts": "0",
+  "OOMPolicy": "stop",
+  "ControlGroup": "/system.slice/hermes-gateway-b7dd404e.service",
+  "MemoryMax": "infinity",
+  "ActiveState": "active"
+ },
+ "after": {
+  "MainPID": "408",
+  "Result": "success",
+  "NRestarts": "1",
+  "OOMPolicy": "stop",
+  "ControlGroup": "/system.slice/hermes-gateway-b7dd404e.service",
+  "MemoryMax": "infinity",
+  "ActiveState": "active"
+ },
+ "kernels_still_alive": 0,
+ "turn_after": true,
+ "oom_kills": 5,
+ "journal": [
+  "hermes-gateway-b7dd404e.service: A process of this unit has been killed by the OOM killer.",
+  "hermes-gateway-b7dd404e.service: A process of this unit has been killed by the OOM killer.",
+  "hermes-gateway-b7dd404e.service: A process of this unit has been killed by the OOM killer.",
+  "hermes-gateway-b7dd404e.service: Failed with result 'oom-kill'.",
+  "2026-12-31 09:15:17,032 WARNING gateway.lifecycle_ledger: Previous gateway life (pid=60, started_at=2026-12-31T09:11:58.531213+00:00) exited UNCLEANLY (no exit path ran \u2014 SIGKILL / OOM / VM death, or a process kill issue",
+  "p175697-other.service: A process of this unit has been killed by the OOM killer.",
+  "p175697-other.service: Failed with result 'oom-kill'.",
+  "Started hermes-probe-scope-408-2e05e413.scope - [systemd-run] /bin/sh -c \"\\\"\\$@\\\"; exit 0\" sh /usr/bin/choom -n 1000 -- /bin/sh -c \"read -r n </proc/self/oom_score_adj && echo \\\"\\$n\\\"\".",
+  "Started hermes-fg-408-998b3de6.scope - [systemd-run] /usr/bin/choom -n 1000 -- /usr/bin/choom -n 1000 -- /usr/bin/nice -n 10 /usr/bin/bash -l -c \"eval \\\"unset HERMES_RUN_COMMAND; \\${HERMES_RUN_COMMAND?was cleared before ",
+  "Started hermes-fg-408-16053844.scope - [systemd-run] /usr/bin/choom -n 1000 -- /usr/bin/choom -n 1000 -- /usr/bin/nice -n 10 /usr/bin/bash -c \"eval \\\"unset HERMES_RUN_COMMAND; \\${HERMES_RUN_COMMAND?was cleared before the"
+ ],
+ "unit_file": "# /etc/systemd/system/hermes-gateway-b7dd404e.service\n[Unit]\nDescription=Hermes Agent Gateway - Messaging Platform Integration\nAfter=network-online.target\nWants=network-online.target\nAfter=user@10000.service\nWants=user@10000.service\nStartLimitIntervalSec=0\n\n[Service]\nType=simple\nUser=hermes\nGroup=hermes\nExecStart=\"/opt/hermes/.hermes/bin/hermes\" \"gateway\" \"run\"\nWorkingDirectory=/opt/data\nEnvironment=\"HOME=/opt/data\"\nEnvironment=\"USER=hermes\"\nEnvironment=\"LOGNAME=hermes\"\nEnvironment=\"PATH=/opt/hermes/node_modules/.bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\"\n\nEnvironment=\"HERMES_HOME=/opt/data\"\nEnvironment=\"HERMES_SUPERVISED_CHILD=1\"\nEnvironment=\"HERMES_TUI_DIR=/opt/hermes/ui-tui\"\nRestart=always\nRestartSec=5\nRestartForceExitStatus=75\nSuccessExitStatus=75\nRestartPreventExitStatus=78\nKillMode=mixed\nKillSignal=SIGTERM\nExecReload=/bin/kill -USR1 $MAINPID\nExecStop=-\"/opt/hermes/.hermes/bin/hermes\" \"--run-module\" \"gateway.systemd_stop_mark\"\nExecStopPost=-\"/opt/hermes/.hermes/bin/hermes\" \"--run-module\" \"gateway.cgroup_cleanup\"\nTimeoutStopSec=70\nStandardOutput=journal\nStandardError=journal\n\n[Install]\nWantedBy=multi-user.target\n"
+}

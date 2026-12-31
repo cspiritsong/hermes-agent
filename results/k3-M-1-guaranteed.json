@@ -1,0 +1,45 @@
+{
+ "scenario": "K3",
+ "arm": "M",
+ "run": 1,
+ "valid": true,
+ "command_without_load": "FINAL {\"output\": \"200\", \"exit_code\": 0, \"error\": null}",
+ "facts": [
+  "oom_group=0",
+  "max=2147483648",
+  "systemd=no",
+  "proc score=200 rss=403 i.main import main; sys.exit(main()) gateway run --replace ",
+  "proc score=200 rss=1 rc.init top /opt/hermes/docker/main-wrapper.sh gateway run ",
+  "proc score=200 rss=1 1024)}' $p/status) $(echo \"$c\" | tail -c 60)\";; esac; done "
+ ],
+ "before": {
+  "restarts": 0,
+  "last": {},
+  "state": {
+   "running": {
+    "startedAt": "2026-12-31T14:17:04Z"
+   }
+  },
+  "qos": "Guaranteed"
+ },
+ "after": {
+  "restarts": 0,
+  "last": {},
+  "state": {
+   "running": {
+    "startedAt": "2026-12-31T14:17:04Z"
+   }
+  },
+  "qos": "Guaranteed"
+ },
+ "load": {
+  "replies": 0,
+  "finished": 0,
+  "killed": 0,
+  "lost_sample": "RemoteDisconnected: Remote end closed connection without response"
+ },
+ "oom_kills": 1,
+ "container_restarted": false,
+ "last_state": {},
+ "answers_after": true
+}

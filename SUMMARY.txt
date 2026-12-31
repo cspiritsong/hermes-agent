@@ -1,0 +1,30 @@
+Counts of valid numbered runs. M = main f14083810cb, O = M + first PR version 0937fdca5, N = M + current 6b43cca5f.
+Each row: how often the named thing survived. J, K1 and the Burstable rows are limits of the PR.
+
+S gateway service, other takes memory       M 3/3   O 0/3   N 3/3
+T terminal, other takes memory              M 3/3   O 0/3   N 3/3
+J job inside the unit (cap on unit)         M 0/3   O 0/3   N 0/3
+H container, shortage outside it: container M 3/3   O not run  N 3/3
+H ... idle kernels all kept                 M 3/3   O not run  N 0/3
+K2 node shortage, Guaranteed: container up  M 3/3   O 0/3   N 3/3
+K2 node shortage, Burstable: container up   M 0/3   O 0/3   N 0/3
+K1 pod limit: container up                  M 0/3   O 0/3   N 0/3
+K3 singleProcess, Burstable: 9 of 9 replies M 0/3   O not run  N 0/3
+K3 singleProcess, Guaranteed: 9 of 9 repliesM 0/3   O not run  N 3/3
+D container load (current main f14083810cb):
+  M 1 | gateway: DIED 7.7 s after the load start | replies lost: 9 of 9 | OOM kills: 2 | longest /health gap: 11.0 s
+  M 2 | gateway: DIED 7.3 s after the load start | replies lost: 9 of 9 | OOM kills: 1 | longest /health gap: 11.0 s
+  M 3 | gateway: DIED 7.4 s after the load start | replies lost: 9 of 9 | OOM kills: 1 | longest /health gap: 10.1 s
+  O 1 | gateway: SURVIVED | replies lost: 0 of 9 | OOM kills: 2 | longest /health gap: 0.5 s
+  O 2 | gateway: SURVIVED | replies lost: 0 of 9 | OOM kills: 4 | longest /health gap: 0.5 s
+  O 3 | gateway: SURVIVED | replies lost: 0 of 9 | OOM kills: 3 | longest /health gap: 0.5 s
+  N 1 | gateway: SURVIVED | replies lost: 0 of 9 | OOM kills: 2 | longest /health gap: 0.6 s
+  N 2 | gateway: SURVIVED | replies lost: 0 of 9 | OOM kills: 3 | longest /health gap: 0.5 s
+  N 3 | gateway: SURVIVED | replies lost: 0 of 9 | OOM kills: 2 | longest /health gap: 3.8 s
+oom_group read in every K pod:
+     28 oom_group=1
+     12 oom_group=0
+gateway scores by pod class:
+k2-M-1-burstable 992
+k2-M-1-guaranteed 200
+Server Version: v1.37.0

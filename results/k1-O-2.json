@@ -1,0 +1,61 @@
+{
+ "scenario": "K1",
+ "arm": "O",
+ "run": 2,
+ "valid": true,
+ "command_without_load": "FINAL {\"output\": \"1000\", \"exit_code\": 0, \"error\": null}",
+ "facts": [
+  "oom_group=1",
+  "max=2147483648",
+  "systemd=no",
+  "proc score=992 rss=402 i.main import main; sys.exit(main()) gateway run --replace ",
+  "proc score=992 rss=1 rc.init top /opt/hermes/docker/main-wrapper.sh gateway run ",
+  "proc score=992 rss=1 1024)}' $p/status) $(echo \"$c\" | tail -c 60)\";; esac; done "
+ ],
+ "before": {
+  "restarts": 0,
+  "last": {},
+  "state": {
+   "running": {
+    "startedAt": "2026-12-31T12:23:27Z"
+   }
+  },
+  "qos": "Burstable"
+ },
+ "after": {
+  "restarts": 1,
+  "last": {
+   "terminated": {
+    "containerID": "containerd://c8f8d11d7aeecb6b10482d1ade7a9cc471e68520aea1b30432914d40c7b38773",
+    "exitCode": 137,
+    "finishedAt": "2026-12-31T12:24:14Z",
+    "reason": "OOMKilled",
+    "startedAt": "2026-12-31T12:23:27Z"
+   }
+  },
+  "state": {
+   "running": {
+    "startedAt": "2026-12-31T12:24:15Z"
+   }
+  },
+  "qos": "Burstable"
+ },
+ "load": {
+  "replies": 0,
+  "finished": 0,
+  "killed": 0,
+  "lost_sample": "RemoteDisconnected: Remote end closed connection without response"
+ },
+ "oom_kills": 35,
+ "container_restarted": true,
+ "last_state": {
+  "terminated": {
+   "containerID": "containerd://c8f8d11d7aeecb6b10482d1ade7a9cc471e68520aea1b30432914d40c7b38773",
+   "exitCode": 137,
+   "finishedAt": "2026-12-31T12:24:14Z",
+   "reason": "OOMKilled",
+   "startedAt": "2026-12-31T12:23:27Z"
+  }
+ },
+ "answers_after": true
+}

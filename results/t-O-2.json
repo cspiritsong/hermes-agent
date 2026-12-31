@@ -1,0 +1,63 @@
+{
+ "scenario": "T",
+ "arm": "O",
+ "run": 2,
+ "valid": true,
+ "processes_before": [
+  {
+   "pid": 199,
+   "score": 200,
+   "rss": 178,
+   "cmd": "int('KERNEL', os.getpid(), open('/proc/self/oom_score_adj').read().strip())]] WAIT[[150]]"
+  },
+  {
+   "pid": 313,
+   "score": 200,
+   "rss": 395,
+   "cmd": "hon3 -m hermes_cli.main --profile default gateway run --quiet --idle-exit --sessions-only"
+  },
+  {
+   "pid": 561,
+   "score": 1000,
+   "rss": 46,
+   "cmd": "nux-x64/bin/python3 /opt/tab/cache/scratch/hermes_kernel_co57gd1f/hermes_kernel_runner.py"
+  },
+  {
+   "pid": 562,
+   "score": 200,
+   "rss": 1,
+   "cmd": "/bin/sh /opt/hermes/hermes_cli/process_supervisor.sh 313"
+  }
+ ],
+ "processes_after": [],
+ "kernel_scores": [
+  1000
+ ],
+ "cli_survived": false,
+ "cli_gave_final_answer": false,
+ "log_tail": "/hermes_cli/cli_single_query.py\", line 593, in _run_single_query_mode\n    response = cli.chat(query, images=single_query_images or None)\n  File \"/opt/hermes/hermes_cli/cli_chat_turn_mixin.py\", line 309, in chat\n    interrupt_msg = self._chat_monitor_agent_thread(turn, agent_thread)\n  File \"/opt/hermes/hermes_cli/cli_chat_turn_mixin.py\", line 671, in _chat_monitor_agent_thread\n    interrupt_msg = self._interrupt_queue.get(timeout=0.1)\n  File \"/opt/hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/queue.py\", line 210, in get\n    self.not_empty.wait(remaining)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/opt/hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/threading.py\", line 373, in wait\n    gotit = waiter.acquire(True, timeout)\n  File \"/opt/hermes/hermes_cli/cli_single_query.py\", line 488, in _signal_handler_q\n    raise KeyboardInterrupt()\nKeyboardInterrupt\nexit=130\n",
+ "before": {
+  "Result": "success",
+  "OOMPolicy": "stop",
+  "ControlGroup": "/user.slice/user-10000.slice/user@10000.service/app.slice/p175697-tab.scope",
+  "MemoryMax": "infinity",
+  "ActiveState": "active"
+ },
+ "after": {
+  "Result": "oom-kill",
+  "OOMPolicy": "stop",
+  "ControlGroup": "",
+  "MemoryMax": "infinity",
+  "ActiveState": "failed"
+ },
+ "oom_kills": 2,
+ "journal": [
+  "Started p175697-tab.scope - [systemd-run] /opt/hermes/.venv/bin/hermes chat -q \"Step. RUNPY[[x = bytearray(b'z') * (30 * 1024 * 1024); import os; print('KERNEL', os.getpid(), open('/proc/self/oom_score_adj').read().strip",
+  "user@10000.service: A process of this unit has been killed by the OOM killer.",
+  "p175697-tab.scope: A process of this unit has been killed by the OOM killer.",
+  "p175697-other.service: A process of this unit has been killed by the OOM killer.",
+  "p175697-other.service: Failed with result 'oom-kill'.",
+  "p175697-tab.scope: Failed with result 'oom-kill'.",
+  "app.slice: A process of this unit has been killed by the OOM killer."
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "scenario": "K2",
+ "arm": "N",
+ "run": 3,
+ "valid": true,
+ "qos": "guaranteed",
+ "node_used_mb_before": 1137,
+ "other_mb": 5157,
+ "other_log": "other program: oom_score_adj=200 megabytes=5157 parts=2",
+ "node_events": {
+  "low": "0",
+  "high": "0",
+  "max": "580062",
+  "oom": "14",
+  "oom_kill": "553",
+  "oom_group_kill": "29",
+  "sock_throttled": "2422"
+ },
+ "first_reply": "FINAL {\"status\": \"success\", \"output\": \"KERNEL 366 200\\n\", \"exit_code\": 0, \"tool_calls_made\": 0, \"duration_seconds\": 0.13, \"kernel\": {\"mode\": \"session\", \"reused\"",
+ "facts": [
+  "oom_group=1",
+  "max=2147483648",
+  "systemd=no",
+  "proc score=200 rss=425 i.main import main; sys.exit(main()) gateway run --replace ",
+  "proc score=200 rss=1 rc.init top /opt/hermes/docker/main-wrapper.sh gateway run ",
+  "proc score=200 rss=46 che/scratch/hermes_kernel_t3quv1ik/hermes_kernel_runner.py ",
+  "proc score=200 rss=46 che/scratch/hermes_kernel_lhk1v16d/hermes_kernel_runner.py ",
+  "proc score=200 rss=46 che/scratch/hermes_kernel_y4kfx70y/hermes_kernel_runner.py ",
+  "proc score=200 rss=46 che/scratch/hermes_kernel_w8sxpfud/hermes_kernel_runner.py ",
+  "proc score=200 rss=1 1024)}' $p/status) $(echo \"$c\" | tail -c 60)\";; esac; done "
+ ],
+ "before": {
+  "restarts": 0,
+  "last": {},
+  "state": {
+   "running": {
+    "startedAt": "2026-12-31T13:23:31Z"
+   }
+  },
+  "qos": "Guaranteed"
+ },
+ "after": {
+  "restarts": 0,
+  "last": {},
+  "state": {
+   "running": {
+    "startedAt": "2026-12-31T13:23:31Z"
+   }
+  },
+  "qos": "Guaranteed"
+ },
+ "oom_kills": 3,
+ "container_restarted": false,
+ "last_state": {},
+ "other_phase": "Failed",
+ "other_state": [
+  {
+   "terminated": {
+    "containerID": "containerd://50a4e2b8b775c0db63db2bc9f79cb4fceab083c573aefce687c62aed089e62f8",
+    "exitCode": 137,
+    "finishedAt": "2026-12-31T13:27:08Z",
+    "reason": "OOMKilled",
+    "startedAt": "2026-12-31T13:24:49Z"
+   }
+  }
+ ]
+}
